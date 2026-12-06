@@ -24,7 +24,7 @@ typeCheckingMode = "strict"
 [tool.pack-binary]
 cmd = 'dprint'
 
-context = { version = '0.65.0' }
+context = { version = '0.66.1' }
 
 [tool.pack-binary.project]
 name = "dprint-py"
