@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/trim21/dprint-pre-commit
-    rev: v0.66.2.0
+    rev: v0.66.3.0
     hooks:
       - id: dprint
         types_or:
