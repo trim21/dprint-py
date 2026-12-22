@@ -1,0 +1,25 @@
+# Migrated from .github/mergify.yml by maintenance-bot
+pull_request_rules:
+  - name: label conflicts
+    conditions:
+      - conflict
+    actions:
+      label:
+        toggle:
+          - conflict
+  - name: Automatic merge on approval
+    conditions:
+      - commits-behind == 0
+      - or:
+          - approved-count >= 1
+          - label == ci:auto-merge
+      - not:
+          and:
+            - head =* renovate/lockfile-maintenance-*
+            - created-at < 24h ago
+      - base == master
+      - check[pre-commit] == success
+      - check[test-pass] == success
+    actions:
+      merge:
+        method: squash
